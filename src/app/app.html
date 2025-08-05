@@ -1,0 +1,4 @@
+<div *ngIf="loading()" class="loading-spinner">
+  <p>Loading...</p>
+</div>
+<router-outlet *ngIf="!loading()"></router-outlet>

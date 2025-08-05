@@ -1,0 +1,15 @@
+<div *ngIf="book" class="book-detail-card">
+  <h2 class="title">{{ book.title }}</h2>
+  <div class="meta">
+    <p [highlight]="'#4caf50'"><span>Penulis: </span> {{ book.author }}</p>
+    <p>
+      <span>Tahun: </span>
+      <span [highlight]="'#4caf50'">{{ book.year }}</span>
+    </p>
+  </div>
+  <p class="desc">{{ book.description }}</p>
+</div>
+
+<div *ngIf="!book" class="not-found">
+  <p>Buku tidak ditemukan.</p>
+</div>

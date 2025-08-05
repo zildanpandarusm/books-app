@@ -1,0 +1,45 @@
+<div class="card-container">
+  <div class="card">
+    <h2>{{ title }}</h2>
+    <form #searchForm="ngForm" (ngSubmit)="onSearch()" class="form-group">
+      <input
+        name="keyword"
+        [(ngModel)]="keyword"
+        required
+        maxlength="20"
+        [type]="inputType"
+        [placeholder]="placeholderText"
+        [attr.aria-label]="ariaLabelInput"
+        [class.input-warning]="keyword.length > 20"
+        [style.border-color]="keyword.length > 20 ? '#f44336' : '#ccc'"
+      />
+      <button
+        type="submit"
+        [disabled]="searchForm.invalid || keyword.length > 20"
+        [attr.aria-label]="ariaLabelSearch"
+        [class.btn-overlimit]="keyword.length > 20"
+      >
+        Cari
+      </button>
+      <button
+        type="button"
+        [class.btn-reset]="keyword.length === 0"
+        [disabled]="keyword.length > 0"
+        (click)="onReset()"
+      >
+        Lihat Semua
+      </button>
+      <button type="button" routerLink="/book/add">Tambah Buku</button>
+    </form>
+    <div class="loading-spinner" *ngIf="loading()">
+      <p>Memuat data...</p>
+    </div>
+    <ul class="book-list" *ngIf="!loading()">
+      <app-book-item
+        *ngFor="let book of books"
+        [book]="book"
+        (selected)="onBookSelected($event)"
+      ></app-book-item>
+    </ul>
+  </div>
+</div>

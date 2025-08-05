@@ -1,0 +1,7 @@
+<li [routerLink]="['/book', book.id]" (click)="selectBook()">
+  <strong>{{ book.title }}</strong>
+  <br />
+  <p>Status: {{ book.available | available }}</p>
+  <br />
+  <em>{{ book.author }}</em>
+</li>

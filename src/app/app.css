@@ -1,0 +1,9 @@
+.loading-spinner {
+  text-align: center;
+  padding: 20px;
+  font-weight: bold;
+  background-color: #d7ffcc;
+  margin: 0 auto;
+  height: fit-content;
+  width: 100%;
+}
